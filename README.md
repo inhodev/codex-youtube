@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InsightTube KR
 
-## Getting Started
+AI, 코딩, 디자인, 창업, 기획, 마케팅 분야의 최신/인기 유튜브 영상을 한국어 UI로 탐색하는 큐레이션 플랫폼입니다.
 
-First, run the development server:
+## 핵심 기능
+
+- 카테고리 6개(`AI`, `코딩`, `디자인`, `창업`, `기획`, `마케팅`)
+- 카테고리별 20개 영상(총 120개)
+- 추천순/최신순/조회수순 정렬
+- 제목·채널·추천근거 검색
+- 검증 채널/조회수/최신성 기반 추천 근거 표시
+
+## 실행
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 데이터 갱신
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`yt-dlp`를 사용해 최신 영상 데이터를 다시 수집합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run fetch:videos
+```
 
-## Learn More
+생성 파일: `src/data/videos.json`
 
-To learn more about Next.js, take a look at the following resources:
+## Gemini 한글화
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`gemini-3-flash-preview`로 영상 제목/요약을 한국어로 보강합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+export GEMINI_API_KEY="YOUR_KEY"
+export GEMINI_MODEL="gemini-3-flash-preview"
+npm run enrich:gemini
+```
 
-## Deploy on Vercel
+## 빌드
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+정적 결과물은 `out/` 디렉터리에 생성됩니다.
+
+## Cloudflare Pages 배포
+
+배포 전 로그인 확인:
+
+```bash
+npx wrangler whoami
+```
+
+배포:
+
+```bash
+npm run deploy:cf
+```

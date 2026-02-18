@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "fetch:videos": "node scripts/fetch-videos.mjs",
+    "enrich:gemini": "node scripts/enrich-videos-gemini.mjs",
+    "deploy:cf": "npm run build && npx wrangler pages deploy out --project-name insighttube-kr --commit-dirty=true"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
